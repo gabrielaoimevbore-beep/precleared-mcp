@@ -123,10 +123,11 @@ const ok = ["--sender", "GB", "--source", "published"];
 
 // ---------- versions ----------
 {
-  const plugin = JSON.parse(readFileSync(join(ROOT, ".claude-plugin/plugin.json"), "utf8"));
-  const skill = readFileSync(join(ROOT, "skills/cold-email-check/SKILL.md"), "utf8");
-  const skillVersion = /^\s+version:\s*"([^"]+)"/m.exec(skill)?.[1];
-  check("plugin, skill and script versions match", plugin.version === VERSION && skillVersion === VERSION, `${plugin.version} ${skillVersion} ${VERSION}`);
+  const plugin = JSON.parse(readFileSync(join(ROOT, "claude-plugin/.claude-plugin/plugin.json"), "utf8"));
+  const versionOf = (path) => /^\s+version:\s*"([^"]+)"/m.exec(readFileSync(join(ROOT, path), "utf8"))?.[1];
+  const skillVersion = versionOf("skills/cold-email-check/SKILL.md");
+  const pluginSkillVersion = versionOf("claude-plugin/skills/cold-email-check/SKILL.md");
+  check("plugin, skills and script versions match", plugin.version === VERSION && skillVersion === VERSION && pluginSkillVersion === VERSION, `${plugin.version} ${skillVersion} ${pluginSkillVersion} ${VERSION}`);
 }
 
 // ---------- one address ----------
@@ -200,7 +201,7 @@ for (const [email, error, link] of [["limit@acme.de", "daily_limit", "get_key_ur
   const cases = [
     [["--email", "a@acme.de", "--sender", "GB"], "missing source"],
     [["--email", "not-an-email", ...ok], "bad email"],
-    [["--email", "a@acme.de", "--sender", "FR", "--source", "published"], "sender not covered"],
+    [["--email", "a@acme.de", "--sender", "JP", "--source", "published"], "sender not covered"],
     [["--email", "a@acme.de", "--source", "published"], "no sender"],
     [["--email", "a@acme.de", "--sender", "GB", "--source", "found"], "bad source"],
     [["--email", "a@acme.de", ...ok, "--country", "Atlantis"], "unknown country name"],
@@ -344,7 +345,7 @@ for (const [email, error, link] of [["limit@acme.de", "daily_limit", "get_key_ur
   writeFileSync(input, "email\na@acme.example\nb@acme.example\n");
   const noSender = await run(["--file", input, "--source", "published"]);
   check("list without a sender exits 1 before checking", noSender.code === 1 && /Ask the user/.test(noSender.stdout), noSender.stdout);
-  const fr = await run(["--file", input, "--sender", "FR", "--source", "published"]);
+  const fr = await run(["--file", input, "--sender", "JP", "--source", "published"]);
   check("list with an uncovered sender exits 1", fr.code === 1, fr.stdout);
   const found = await run(["--file", input, "--sender", "GB", "--source", "found"]);
   check("list with a bad --source exits 1", found.code === 1, found.stdout);

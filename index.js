@@ -17,7 +17,7 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 
-const VERSION = "1.4.0";
+const VERSION = "1.5.0";
 const API_BASE = (process.env.PRECLEARED_API_BASE || "https://precleared.dev/api/v1").replace(/\/+$/, "");
 const API_KEY = (process.env.PRECLEARED_API_KEY || "").trim();
 const TIMEOUT_MS = Math.max(1000, Number(process.env.PRECLEARED_TIMEOUT_MS) || 30000);
@@ -79,8 +79,8 @@ const TOOLS = [
         },
         sender_country: {
           type: "string",
-          enum: ["GB", "US", "AE", "CA"],
-          description: "Country the sending business is based in: GB, US, AE (United Arab Emirates) or CA (Canada). Canadian senders must also meet CASL. Not the recipient's country. Default GB.",
+          enum: ["GB", "US", "CA", "DE", "FR", "AU", "IE", "NL", "ES", "IT", "LV", "AE", "EG", "QA"],
+          description: "Country the sending business is based in, as a two-letter code: GB, US, CA, DE, FR, AU, IE, NL, ES, IT, LV, AE (United Arab Emirates), EG (Egypt) or QA (Qatar). Canadian senders must also meet CASL; other sender countries do not change the verdict. Not the recipient's country. Default GB.",
         },
         pitch: {
           type: "string",

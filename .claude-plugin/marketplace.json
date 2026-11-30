@@ -9,10 +9,18 @@
   "plugins": [
     {
       "name": "precleared",
-      "source": "./",
+      "source": "./claude-plugin",
       "description": "Check whether a cold email to an address is allowed before your agent sends it (UK, US, Canada, Germany, France, Australia, Ireland, the Netherlands, Spain, Italy, Latvia, the UAE, Egypt and Qatar), with the rule quoted, the footer requirements and a signed receipt.",
       "category": "sales",
-      "tags": ["cold-email", "outreach", "compliance", "gdpr", "can-spam", "casl"]
+      "tags": [
+        "cold-email",
+        "outreach",
+        "compliance",
+        "gdpr",
+        "can-spam",
+        "casl"
+      ],
+      "version": "1.5.0"
     }
   ]
 }

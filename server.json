@@ -3,7 +3,7 @@
   "name": "dev.precleared/contact-check",
   "title": "Precleared Contact Check",
   "description": "Cold email compliance check, 14 countries: per-address verdict, rule cited, signed receipt.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "websiteUrl": "https://precleared.dev",
   "repository": {
     "url": "https://github.com/gabrielaoimevbore-beep/precleared-mcp",

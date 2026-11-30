@@ -16,7 +16,7 @@ It sits between the step that finds an address (Hunter, Apollo, Clay) and the st
 
 ## Plugin and agent skill
 
-This repository is also a Claude plugin and an [Agent Skills](https://agentskills.io) skill. The plugin connects your agent to the hosted MCP server and adds `cold-email-check`, a skill that tells the agent when to run a check (before the first cold email to a new address, not for invoices or replies), how to fill in the facts without guessing, what to do with each verdict and where to keep the receipt.
+This repository also holds a Claude plugin, in [`claude-plugin/`](claude-plugin), and an [Agent Skills](https://agentskills.io) skill. The plugin connects your agent to the hosted MCP server and adds `cold-email-check`, a skill that tells the agent when to run a check (before the first cold email to a new address, not for invoices or replies), how to fill in the facts without guessing, what to do with each verdict and where to keep the receipt. The plugin uses the connector only: nothing runs on your computer and no key goes in a file.
 
 **Claude Code:**
 
@@ -27,7 +27,7 @@ claude plugin install precleared@precleared
 
 If you added the Precleared MCP server separately before, remove it so the tools don't appear twice.
 
-**Claude.ai, the desktop app and Cowork:** Customize, Plugins, Add, Add marketplace, enter `gabrielaoimevbore-beep/precleared-mcp`, then add Precleared and connect its connector from the plugin's Connectors tab.
+**Claude.ai, the desktop app and Cowork:** add the Precleared connector from the Connectors directory, or Customize, Plugins, Add, Add marketplace, enter `gabrielaoimevbore-beep/precleared-mcp`, then add Precleared and connect its connector from the plugin's Connectors tab.
 
 **Cursor, Codex, OpenCode and other agents that read skills:**
 
@@ -35,7 +35,7 @@ If you added the Precleared MCP server separately before, remove it so the tools
 npx skills add gabrielaoimevbore-beep/precleared-mcp
 ```
 
-The skill uses the Precleared MCP tools when they are connected. Otherwise it runs `skills/cold-email-check/scripts/check.mjs` (Node 18 or later, no dependencies), which calls the REST API for one address or a whole list:
+The skill installed this way (from `skills/cold-email-check/`) uses the Precleared MCP tools when they are connected. Otherwise it runs `skills/cold-email-check/scripts/check.mjs` (Node 18 or later, no dependencies), which calls the REST API for one address or a whole list:
 
 ```bash
 node skills/cold-email-check/scripts/check.mjs --email jane@acme.co.uk --sender GB --source SOURCE --pitch "bookkeeping software"
@@ -111,13 +111,13 @@ PRECLEARED_API_KEY=pc_live_... node index.js
 
 Environment: `PRECLEARED_API_KEY` (optional), `PRECLEARED_API_BASE` (default `https://precleared.dev/api/v1`), `PRECLEARED_TIMEOUT_MS` (default 30000).
 
-The plugin lives beside it: `.claude-plugin/` holds the plugin and marketplace manifests, `.mcp.json` points at the hosted server, and `skills/cold-email-check/` holds the skill and its script. `node test/skill.mjs` tests the script against a fake API.
+The Claude plugin lives in `claude-plugin/`: its manifest, an `.mcp.json` that points at the hosted server and a copy of the skill that uses the connector only, with no script. `.claude-plugin/marketplace.json` at the root lists it, so `claude plugin marketplace add gabrielaoimevbore-beep/precleared-mcp` still works. `skills/cold-email-check/` holds the Agent Skills version of the skill and its script for other agents. `node test/skill.mjs` tests the script against a fake API.
 
 ## Tools
 
 | Tool | What it does |
 | --- | --- |
-| `contact_check` | Takes a recipient email or domain, your sender country (GB, US, AE or CA), the pitch, where the address came from and, if you have them, the company name, the person's name and the draft email. Returns `verdict` (ok_to_email, consent_needed, blocked or unknown), `confidence`, the rule quoted with its source, `footer_text` (what the email's footer must include, not wording to paste), `next_step`, the facts used, `email_check` when a draft was passed (does the footer have an opt-out, the sender's identity and, where needed, a postal address; the draft is not stored) and a signed `receipt`. Not needed for transactional email such as invoices. |
+| `contact_check` | Takes a recipient email or domain, your sender country (GB, US, CA, DE, FR, AU, IE, NL, ES, IT, LV, AE, EG or QA), the pitch, where the address came from and, if you have them, the company name, the person's name and the draft email. Returns `verdict` (ok_to_email, consent_needed, blocked or unknown), `confidence`, the rule quoted with its source, `footer_text` (what the email's footer must include, not wording to paste), `next_step`, the facts used, `email_check` when a draft was passed (does the footer have an opt-out, the sender's identity and, where needed, a postal address; the draft is not stored) and a signed `receipt`. Not needed for transactional email such as invoices. |
 | `verify_receipt` | Takes a receipt id and returns the receipt with its hashes, Ed25519 signature and public key. |
 | `suppress_contact` | Adds an address or a whole domain to the key's opt-out list, or removes it. Every later `contact_check` on a listed address answers `blocked`, free of charge. Needs `PRECLEARED_API_KEY`. |
 
