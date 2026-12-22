@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "precleared",
+  "displayName": "Precleared",
+  "version": "1.5.0",
+  "description": "Check whether a cold or marketing email to an address is allowed before your agent sends it. Gives a verdict, the rule with its source, what the footer must include and a signed receipt. Covers 14 countries. Decision support, not legal advice.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Before I email info@example.co.uk about bookkeeping, check I'm allowed. I found it on their website.",
+    "Check every address in leads.csv with Precleared before my script sends anything.",
+    "I'm in the UK. Can I send a cold email about bookkeeping software to info@example.de? Check it and show me the rule."
+  ],
+  "author": {
+    "name": "Precleared",
+    "url": "https://precleared.dev"
+  },
+  "homepage": "https://precleared.dev",
+  "repository": "https://github.com/gabrielaoimevbore-beep/precleared-mcp",
+  "license": "MIT",
+  "keywords": ["cold email", "compliance", "outbound", "sales", "gdpr", "pecr", "can-spam", "casl"]
+}
