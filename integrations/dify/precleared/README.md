@@ -45,7 +45,7 @@ Precleared is not needed for transactional emails such as invoices, receipts or 
 
 ## Credentials
 
-A Precleared API key is required. Dify sends requests from shared servers, and Precleared's allowance without a key is shared by everyone on the same network address, so a key of your own keeps your checks separate. Each check uses your key's free daily allowance first, then any prepaid credits. Allowances and pricing: https://precleared.dev/#pricing.
+A Precleared API key is required. Dify sends requests from shared servers, and Precleared's allowance without a key is shared by everyone on the same network address, so a key of your own keeps your checks separate. Each check uses your key's free allowance first, then any prepaid credits. Allowances and pricing: https://precleared.dev/#pricing.
 
 The key is sent only to precleared.dev, in the Authorization header. The plugin never logs it or includes it in a message.
 

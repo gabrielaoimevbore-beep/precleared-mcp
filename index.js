@@ -7,7 +7,7 @@
 // Nothing is sent to the recipient; nothing is stored locally.
 //
 // Environment:
-//   PRECLEARED_API_KEY   optional, pc_live_... (a new key: 100 checks a day for 14 days, then 25; packs on top)
+//   PRECLEARED_API_KEY   optional, pc_live_... (a new key: 100 checks a day for 14 days from its first check, then 100 a month over REST; packs on top)
 //   PRECLEARED_API_BASE  optional, defaults to https://precleared.dev/api/v1
 //   PRECLEARED_TIMEOUT_MS optional, per request, default 30000
 //

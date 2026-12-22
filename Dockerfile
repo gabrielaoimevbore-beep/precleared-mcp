@@ -6,5 +6,5 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install --omit=dev --no-audit --no-fund
 COPY index.js ./
-# Optional: -e PRECLEARED_API_KEY=pc_live_... for 25 checks a day and prepaid packs.
+# Optional: -e PRECLEARED_API_KEY=pc_live_... (a new key: 100 checks a day for 14 days from its first check, then 100 a month over REST; packs on top).
 ENTRYPOINT ["node", "index.js"]
