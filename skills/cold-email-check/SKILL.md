@@ -73,7 +73,7 @@ node ${CLAUDE_SKILL_DIR}/scripts/check.mjs --file leads.csv --sender GB --source
 - The file needs an `email` (or `domain`) column. Optional `source`, `country`, `pitch`, `company_number`, `pitch_relevant`, `existing_customer` and opt-out columns (such as `do_not_email` or `unsubscribed`) override the flags for their row. The summary lists the columns it used.
 - Send only to rows where `precleared_send` is `yes`. Blank means the row wasn't checked. For a list, exit 0 means every row has a verdict, not that every row can be emailed; 3 means some rows couldn't be checked and 4 means it stopped at the time limit.
 - It stops starting new checks after 90 seconds. Run the same command again and it keeps the answers already in the output file and checks only the rest. To check everything again, write to a new file.
-- The script uses the REST allowance: 10 checks a day without a key, 25 with a free key. Without a key, if the MCP tool is connected, check up to 100 a day with it, one address at a time, instead.
+- The script uses the REST allowance: 3 checks a day without a key; with a free key, 100 a day for 14 days from its first check, then 100 a month. Without a key, if the MCP tool is connected, check up to 100 a day with it, one address at a time, instead.
 
 ## Act on the verdict
 
@@ -93,8 +93,8 @@ Save the receipt id with the lead, in a CRM note or a column of the sheet. The r
 
 ## Limits and keys
 
-- Without a key: 100 checks a day over MCP and 10 over REST, shared by everyone on the same network.
-- A free key from https://precleared.dev/get-key gives the user their own allowance: 25 a day over REST (the script reads it from `PRECLEARED_API_KEY`) and 100 a day over MCP in clients that send it as a header. This plugin's connector doesn't send one. Don't write the key into files or messages.
+- Without a key: 100 checks a day over MCP and 3 over REST, shared by everyone on the same network.
+- A free key from https://precleared.dev/get-key gives the user their own allowance: 100 checks a day for 14 days from its first check, then 100 a month over REST (the script reads it from `PRECLEARED_API_KEY`) and 100 a day over MCP in clients that send it as a header. This plugin's connector doesn't send one. Don't write the key into files or messages.
 - A £39 pack adds 2,000 checks that don't expire: https://precleared.dev/#pricing
 
 If a check returns `daily_limit` or `payment_required`, stop checking, tell the user how many addresses are left unchecked and pass on the link from the response (`get_key_url` or `buy_url`). If it returns `invalid_key` or `revoked_key`, tell the user their key needs replacing. Don't try to get round the limit.
