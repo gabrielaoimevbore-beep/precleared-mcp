@@ -31,7 +31,7 @@ function answer(body) {
   const email = String(body.recipient_email ?? body.recipient_domain ?? "");
   if (email.includes("redirect")) return [307, null, { Location: `http://127.0.0.1:${decoy.address().port}/api/v1/check` }];
   if (failAll || email.includes("boom")) return [500, { error: "server_error", message: "The check could not be completed. Try again." }];
-  if (email.includes("limit")) return [429, { error: "daily_limit", message: "Keyless use is limited to 10 checks a day per network.", get_key_url: "https://precleared.dev/get-key" }];
+  if (email.includes("limit")) return [429, { error: "daily_limit", message: "Keyless use is limited to 3 checks a day per network.", get_key_url: "https://precleared.dev/get-key" }];
   if (email.includes("pay")) return [402, { error: "payment_required", message: "Today's free checks are used and there are no credits left.", buy_url: "https://precleared.dev/#pricing" }];
   if (email.includes("html")) return [200, "<html>not json</html>"];
   if (email.includes("array")) return [200, []];
