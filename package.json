@@ -14,7 +14,7 @@
   ],
   "scripts": {
     "start": "node index.js",
-    "test": "node test/run.mjs && node test/skill.mjs"
+    "test": "node test/run.mjs && node test/skill.mjs && node test/plugins.mjs"
   },
   "engines": {
     "node": ">=18"

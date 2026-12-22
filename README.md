@@ -62,6 +62,12 @@ claude mcp add --transport http precleared https://precleared.dev/mcp
 
 **Claude directory:** https://claude.ai/directory/precleared (one click, no setup).
 
+**Google Antigravity:** this repository is also an Antigravity plugin, with the hosted MCP server and the `cold-email-check` skill. No sign-in or key for 100 checks a day.
+
+```bash
+agy plugin install https://github.com/gabrielaoimevbore-beep/precleared-mcp
+```
+
 **Smithery:** connect through https://smithery.ai/servers/gabrielaoimevbore/precleared. The key is an optional connection setting there.
 
 **Official MCP registry:** `dev.precleared/contact-check`
@@ -114,6 +120,8 @@ PRECLEARED_API_KEY=pc_live_... node index.js
 Environment: `PRECLEARED_API_KEY` (optional), `PRECLEARED_API_BASE` (default `https://precleared.dev/api/v1`), `PRECLEARED_TIMEOUT_MS` (default 30000).
 
 The Claude plugin lives in `claude-plugin/`: its manifest, an `.mcp.json` that points at the hosted server and a copy of the skill that uses the connector only, with no script. `.claude-plugin/marketplace.json` at the root lists it, so `claude plugin marketplace add gabrielaoimevbore-beep/precleared-mcp` still works. `skills/cold-email-check/` holds the Agent Skills version of the skill and its script for other agents. `node test/skill.mjs` tests the script against a fake API.
+
+The Google Antigravity plugin is this repository's root. Its manifest is `.antigravity-plugin/plugin.json`, and it uses `mcp_config.json`, `skills/` and `assets/logo.svg`. The root `plugin.json` and `mcp.json` are the portable [Agent Plugins](https://agent-plugins.org) 1.0.0 versions for other tools. `node test/plugins.mjs` checks that all of them agree.
 
 ## Tools
 
