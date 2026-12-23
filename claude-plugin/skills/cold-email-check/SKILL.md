@@ -5,7 +5,7 @@ license: MIT
 compatibility: Uses the Precleared connector that comes with this plugin (https://precleared.dev/mcp). Needs network access to precleared.dev.
 metadata:
   author: Precleared
-  version: "1.5.0"
+  version: "1.5.1"
   homepage: https://precleared.dev
 ---
 
@@ -57,7 +57,7 @@ Call `contact_check` once per address with the fields above. If the Precleared t
 
 ### Lists
 
-For a lead list, check each distinct address once, in order, and keep a table of the address, the verdict and the receipt id. Tell the user how far you have got as you go. Mark only rows with an `ok_to_email` verdict as ready to send. A row without a verdict has not been checked, so it is not ready.
+For a lead list of more than a few addresses, offer `link_account` first, so the checks come from the user's own allowance. Then check each distinct address once, in order, and keep a table of the address, the verdict and the receipt id. Tell the user how far you have got as you go. Mark only rows with an `ok_to_email` verdict as ready to send. A row without a verdict has not been checked, so it is not ready.
 
 ## Act on the verdict
 
@@ -81,8 +81,8 @@ As soon as someone replies stop, unsubscribes, bounces or complains, call `suppr
 
 ## Allowance and accounts
 
-- Without an account, checks come from a free daily allowance. No sign-in is needed.
-- To use the user's own allowance, trial and plan, call `link_account`. Claude asks the user to sign in to Precleared. Never ask for, copy or store an API key in a file or a message.
+- Without an account, checks come from a small daily pot shared by everyone in Claude who hasn't signed in. No sign-in is needed to start.
+- To use the user's own allowance, trial and plan, call `link_account`. Claude asks the user to sign in to Precleared. It's free and needs no card: 100 checks a day for 14 days from their first check, then 100 a month. Never ask for, copy or store an API key in a file or a message.
 - If a check says the free checks have run out (`daily_limit` or `payment_required`), stop checking, tell the user how many addresses are left unchecked and offer `link_account` or the link the answer gives. Don't try to get round the limit.
 - If a check says the key is invalid or revoked, tell the user and offer `link_account` again.
 
