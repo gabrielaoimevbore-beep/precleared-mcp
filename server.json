@@ -3,7 +3,7 @@
   "name": "dev.precleared/contact-check",
   "title": "Precleared Contact Check",
   "description": "Cold email compliance check, 14 countries: per-address verdict, rule cited, signed receipt.",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "websiteUrl": "https://precleared.dev",
   "repository": {
     "url": "https://github.com/gabrielaoimevbore-beep/precleared-mcp",
@@ -25,7 +25,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional. Bearer pc_live_... from https://precleared.dev/get-key, for prepaid packs. Without it, 100 free checks a day over MCP.",
+          "description": "Optional. Bearer pc_live_... from https://precleared.dev/get-key, for your own free allowance, packs and plans. Without it, 3 free checks a day.",
           "isRequired": false,
           "isSecret": true
         }
