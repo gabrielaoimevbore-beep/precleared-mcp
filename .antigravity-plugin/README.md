@@ -4,7 +4,7 @@ Precleared tells your agent whether a cold or marketing email to one address is 
 
 ## Before you install
 
-Nothing to set up. You get 100 checks a day over MCP with no sign-in and no key, shared by everyone on the same network. For your own allowance, get a free key at https://precleared.dev/get-key.
+Nothing to set up. You can start with no sign-in and no key: 3 checks a day, shared by everyone on the same network. A free key from https://precleared.dev/get-key gives you your own 100 checks a day for 14 days from its first check, then 100 a month.
 
 ## What it adds
 
