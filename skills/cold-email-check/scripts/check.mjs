@@ -16,7 +16,7 @@ import { accessSync, constants, existsSync, readFileSync, realpathSync, writeFil
 import { dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const VERSION = "1.5.0";
+export const VERSION = "1.5.1";
 const DEFAULT_API_URL = "https://precleared.dev/api/v1/check";
 const SOURCES = ["published", "bought", "scraped", "given", "unknown"];
 const SENDERS = ["GB", "US", "CA", "DE", "FR", "AU", "IE", "NL", "ES", "IT", "LV", "AE", "EG", "QA"];

@@ -30,7 +30,7 @@ Claude calls `contact_check` and shows the answer: here, OK to email, matched to
 
 ## Allowance and accounts
 
-Checks come from a free daily allowance with no sign-in. To use your own allowance, 14-day trial and plan, ask Claude to link your Precleared account: it calls `link_account` and asks you to sign in. Plans and packs: https://precleared.dev/#pricing
+You can start without signing in. People in Claude who haven't signed in share a small pot of free checks each day. For your own allowance, ask Claude to link your Precleared account: it calls `link_account` and asks you to sign in. It's free and needs no card: 100 checks a day for 14 days from your first check, then 100 a month. Plans and packs: https://precleared.dev/#pricing
 
 ## Good to know
 
